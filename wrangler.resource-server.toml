@@ -1,0 +1,28 @@
+name = "resource-server-x402-demo"
+main = "src/resource-server/index.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat_v2"]
+
+[observability]
+enabled = true
+
+# Development settings
+[env.dev]
+name = "resource-server-x402-demo-dev"
+
+[env.dev.vars]
+FACILITATOR_URL = "http://localhost:8787"
+PAYOUT_ADDRESS = "mzzU86QdkgRqhknJydb9PacNGMY7XePhDR"
+
+# Production settings
+[env.production]
+name = "resource-server-x402-demo"
+
+[env.production.vars]
+FACILITATOR_URL = "https://facilitador-bsv-x402.andresleontest.workers.dev"
+PAYOUT_ADDRESS = "mzzU86QdkgRqhknJydb9PacNGMY7XePhDR"  # BSV testnet address - replace with your own
+
+# Service binding to facilitator (more reliable than HTTP fetch between workers)
+[[env.production.services]]
+binding = "FACILITATOR"
+service = "facilitador-bsv-x402"

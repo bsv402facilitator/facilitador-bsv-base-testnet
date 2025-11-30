@@ -1,0 +1,18 @@
+name = "client-x402-demo"
+main = "src/client-worker/index.ts"
+compatibility_date = "2024-11-01"
+
+[observability]
+enabled = true
+
+# Assets configuration for serving static files
+[site]
+bucket = "./src/client"
+
+# Development settings
+[env.dev]
+name = "client-x402-demo-dev"
+
+# Production settings
+[env.production]
+name = "client-x402-demo"

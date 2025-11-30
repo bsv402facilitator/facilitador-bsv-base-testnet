@@ -1,0 +1,46 @@
+{
+  "name": "facilitador-bsv-x402",
+  "version": "0.1.0",
+  "description": "X402 Payment Facilitator for Bitcoin SV (Testnet)",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:facilitator": "wrangler dev --config wrangler.toml --port 8787",
+    "dev:resource-server": "wrangler dev --config wrangler.resource-server.toml --port 8788 --env dev",
+    "dev:client": "wrangler dev --config wrangler.client.toml --port 8789",
+    "deploy": "wrangler deploy",
+    "deploy:facilitator": "wrangler deploy --config wrangler.toml",
+    "deploy:resource-server": "wrangler deploy --config wrangler.resource-server.toml",
+    "deploy:client": "wrangler deploy --config wrangler.client.toml",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src/ tests/",
+    "lint:fix": "eslint src/ tests/ --fix",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@bsv/sdk": "^1.0.0",
+    "@cloudflare/kv-asset-handler": "^0.4.0",
+    "hono": "^4.0.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241112.0",
+    "@hono/zod-validator": "^0.4.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "@vitest/coverage-v8": "^2.1.0",
+    "eslint": "^9.0.0",
+    "eslint-config-prettier": "^9.1.0",
+    "prettier": "^3.4.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "wrangler": "^3.114.15"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
